@@ -550,3 +550,12 @@ iframe{max-width:100%;}
   .news-modal__box{grid-template-columns:260px 1fr}
   .news-modal__img{height:auto;min-height:100%}
 }
+/* ===== Bloquear el scroll de la página con una ventana abierta ===== */
+html:has(.modal-overlay.open),
+html:has(.news-modal.open),
+html:has(.modal-backdrop:not([hidden])){
+  overflow:hidden;
+}
+.modal-box, .news-modal__box{
+  overscroll-behavior:contain;
+}

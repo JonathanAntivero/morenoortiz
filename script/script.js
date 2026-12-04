@@ -423,3 +423,10 @@ if (modal) {
   modal.addEventListener('click', e => { if (e.target === modal) cerrarNoticia(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarNoticia(); });
 }
+// ===== Cerrar la ventana al tocar "Agendar una reunión" =====
+document.querySelectorAll('.modal-overlay a[href*="#contacto"], .news-modal__cta').forEach((link) => {
+  link.addEventListener('click', () => {
+    document.querySelectorAll('.modal-overlay.open, .news-modal.open').forEach((m) => m.classList.remove('open'));
+    document.body.style.overflow = '';
+  });
+});
