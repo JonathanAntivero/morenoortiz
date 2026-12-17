@@ -1,16 +1,1 @@
-{
-  "name": "Moreno Ortiz Abogados Asociados",
-  "short_name": "Moreno Ortiz",
-  "description": "Firma de abogados especializada en derecho laboral empresarial.",
-  "start_url": "index.html",
-  "scope": ".",
-  "display": "standalone",
-  "background_color": "#efe6d6",
-  "theme_color": "#0f2138",
-  "orientation": "portrait-primary",
-  "icons": [
-    { "src": "fotos/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "fotos/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "fotos/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ]
-}
+{"name":"Gestión de clientes","short_name":"Gestión","start_url":"./","display":"standalone","background_color":"#f3f5f2","theme_color":"#1f5c46","icons":[{"src":"fotos/logo2.jpg","sizes":"192x192","type":"image/jpg"},{"src":"fotos/logo2.jpg","sizes":"512x512","type":"image/jpg"}]}
