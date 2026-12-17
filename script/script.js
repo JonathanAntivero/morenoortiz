@@ -1,3 +1,8 @@
+// Bloquea/desbloquea el scroll de la página de fondo cuando hay un modal abierto
+function bloquearScroll(bloquear) {
+  document.documentElement.classList.toggle('modal-open', bloquear);
+}
+
 // ===== Menú móvil =====
 const navToggle = document.querySelector('.nav-toggle');
 const mainNav = document.querySelector('.main-nav');
@@ -250,18 +255,20 @@ if (btnAbrir && btnCerrar && modalPriv) {
   btnAbrir.addEventListener('click', (e) => {
     e.preventDefault();
     modalPriv.hidden = false;
+    bloquearScroll(true);
   });
 
   btnCerrar.addEventListener('click', () => {
     modalPriv.hidden = true;
+    bloquearScroll(false);
   });
 
   modalPriv.addEventListener('click', (e) => {
-    if (e.target === modalPriv) modalPriv.hidden = true;
+    if (e.target === modalPriv) { modalPriv.hidden = true; bloquearScroll(false); }
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !modalPriv.hidden) modalPriv.hidden = true;
+    if (e.key === 'Escape' && !modalPriv.hidden) { modalPriv.hidden = true; bloquearScroll(false); }
   });
 }
 
@@ -291,10 +298,10 @@ const ABOGADOS = {
     bio: 'Abogado egresado de la Universidad Autónoma de Colombia. Cuenta con diplomados en Derecho Laboral y Seguridad Social, Fundamentos de Derecho Administrativo, Administración Inmobiliaria y Litigio Estratégico. Ha desarrollado su trayectoria profesional durante más de ocho (8) años como asesor jurídico en el sector privado, desempeñándose en reconocidas firmas de abogados y como asesor externo en materia laboral, seguridad social, derecho civil e inmobiliario. Ha representado judicialmente a empresas y organizaciones en procesos ordinarios laborales, litigios civiles e inmobiliarios, así como en controversias relacionadas con el Sistema General de Seguridad Social en Salud y Pensiones.',
     detalles: []
   },
-  tania: {
+   tania: {
     nombre: 'Tania Lucía Matos Drago',
     rol: 'Abogada Asociada | Especialista en Gestión de Proyectos para el Desarrollo y Magíster en Gerencia para el Desarrollo.',
-    foto: 'fotos/foto04.jpg',
+    foto: 'fotos/foto02.jpg',
     especialidad: '',
     bio: 'Abogada egresada de la Universidad del Rosario, especialista en Gestión de Proyectos para el Desarrollo y magíster en Gerencia para el Desarrollo, ambos títulos de posgrado obtenidos en la Universidad Externado de Colombia. Su ejercicio profesional se enfoca en la dirección estratégica de áreas de Gestión Humana, el fortalecimiento de las estructuras organizacionales y el acompañamiento a empresas en procesos de reestructuración empresarial. Cuenta con experiencia en la dirección y coordinación de procesos de Gestión Humana, administración del talento humano, diseño e implementación de estrategias organizacionales y acompañamiento en procesos de transformación y reestructuración empresarial. Su práctica profesional se caracteriza por integrar la gestión del talento humano con los objetivos estratégicos de las organizaciones, promoviendo la eficiencia operativa, el fortalecimiento institucional y la sostenibilidad empresarial.',
     detalles: []
@@ -329,12 +336,12 @@ perfilFoto.style.backgroundImage = `url('${datos.foto}')`;
     });
 
     perfilModal.classList.add('open');
-    document.body.style.overflow = 'hidden';
+    bloquearScroll(true);
   }
 
   function cerrarPerfil() {
     perfilModal.classList.remove('open');
-    document.body.style.overflow = '';
+    bloquearScroll(false);
   }
 
   document.querySelectorAll('.ver-perfil').forEach((btn) => {
@@ -402,13 +409,13 @@ function abrirNoticia(card) {
 
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  bloquearScroll(true);
 }
 
 function cerrarNoticia() {
   modal.classList.remove('open');
   modal.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
+  bloquearScroll(false);
 }
 
 document.querySelectorAll('.leer-mas').forEach(link => {
@@ -423,10 +430,3 @@ if (modal) {
   modal.addEventListener('click', e => { if (e.target === modal) cerrarNoticia(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') cerrarNoticia(); });
 }
-// ===== Cerrar la ventana al tocar "Agendar una reunión" =====
-document.querySelectorAll('.modal-overlay a[href*="#contacto"], .news-modal__cta').forEach((link) => {
-  link.addEventListener('click', () => {
-    document.querySelectorAll('.modal-overlay.open, .news-modal.open').forEach((m) => m.classList.remove('open'));
-    document.body.style.overflow = '';
-  });
-});

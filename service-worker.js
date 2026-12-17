@@ -1,4 +1,4 @@
-const CACHE_NAME = 'moreno-ortiz-v1';
+const CACHE_NAME = 'moreno-ortiz-v2';
 
 const ARCHIVOS_A_GUARDAR = [
   'index.html',

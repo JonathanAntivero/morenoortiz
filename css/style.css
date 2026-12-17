@@ -1,8 +1,8 @@
 /* ================= VARIABLES ================= */
 :root{
-  --navy-900:#143A66;
-  --navy-800:#143A66;
-  --navy-700:#143A66;
+  --navy-900:#19376e;
+  --navy-800:#19376e;
+  --navy-700:#19376e;
   --cream:#ecebe7;
   --cream-light:#f7f6f3;
   --gold:#c39354;
@@ -24,6 +24,8 @@
 *{box-sizing:border-box;}
 html{scroll-behavior:smooth;}
 html, body{overflow-x:hidden;}
+/* Bloquea el scroll de la página mientras hay un modal abierto (html y body, porque html tiene overflow propio) */
+html.modal-open, html.modal-open body{overflow:hidden;}
 body{
   margin:0;
   font-family:var(--font);
@@ -80,10 +82,11 @@ iframe{max-width:100%;}
   display:flex;align-items:center;justify-content:space-between;
   padding:14px 32px;gap:24px;
 }
-.logo-icono{
-  width:150px;
-  height:150px;
-  border-radius:50%;
+.logo-header{height:72px;width:auto;display:block;}
+.logo-footer{width:240px;height:auto;display:block;}
+@media (min-width:961px) and (max-width:1120px){
+  .logo-header{height:54px;}
+  .main-nav{gap:18px;}
 }
 .logo{display:flex;align-items:center;gap:12px;}
 .main-nav{display:flex;gap:28px;flex:1;justify-content:center;}
@@ -163,6 +166,7 @@ iframe{max-width:100%;}
 .highlights{padding:70px 0;background:var(--white);}
 .highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
 .highlight-card{border:1px solid var(--border);border-radius:var(--radius);padding:30px;}
+.highlight-card h3{font-size:var(--text-size);} /* mismo tamaño que los párrafos, conserva el color dorado */
 .highlight-icon{
   display:inline-flex;width:48px;height:48px;border-radius:50%;
   background:var(--cream);align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;
@@ -237,7 +241,7 @@ iframe{max-width:100%;}
 .team-card h4{margin:16px 0 2px;}
 .team-card .role{display:inline-block;color:var(--gold);margin-bottom:8px;}
 .team-intro{display:flex;flex-direction:column;align-items:flex-start;}
-.team-logo{width:260px;height:auto;margin-top:82px;border-radius:50%;}
+.team-logo{width:260px;height:auto;margin-top:82px;}
 
 /* ================= PROCESO ================= */
 .process{padding:70px 0;background:var(--white);}
@@ -282,9 +286,10 @@ iframe{max-width:100%;}
 /* ================= RESPONSIVE ================= */
 @media (max-width:960px){
   :root{--title-size:2.1rem;}
+  .logo-header{height:48px;}
   .main-nav{
     display:none;
-    position:fixed;top:73px;left:0;right:0;bottom:0;
+    position:fixed;top:77px;left:0;right:0;bottom:0;
     background:var(--white);
     flex-direction:column;align-items:flex-start;gap:0;
     padding:20px 32px;overflow-y:auto;z-index:99;
@@ -388,6 +393,7 @@ iframe{max-width:100%;}
   justify-content: center;
   padding: 16px;
   z-index: 999;
+  overscroll-behavior: contain;
 }
 
 .modal-backdrop[hidden] {
@@ -418,6 +424,7 @@ iframe{max-width:100%;}
 .ver-perfil:hover{color:var(--gold);}
 
 .modal-overlay{
+  overscroll-behavior:contain;
   position:fixed;inset:0;background:rgba(15,33,56,.55);
   display:none;align-items:center;justify-content:center;
   padding:24px;z-index:1000;
@@ -425,7 +432,7 @@ iframe{max-width:100%;}
 .modal-overlay.open{display:flex;}
 .modal-overlay .modal-box{
   background:var(--white);border-radius:10px;max-width:640px;width:100%;
-  max-height:88vh;overflow-y:auto;position:relative;padding:24px;
+  max-height:88vh;overflow-y:auto;overscroll-behavior:contain;position:relative;padding:24px;
   display:grid;grid-template-columns:200px 1fr;
 }
 .modal-close{
@@ -525,11 +532,11 @@ iframe{max-width:100%;}
 }
 
 /* ================= NOTICIAS DESTACADAS ================= */
-.news-modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;
+.news-modal{overscroll-behavior:contain;position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;
   align-items:center;justify-content:center;padding:20px;z-index:1000}
 .news-modal.open{display:flex}
 .news-modal__box{position:relative;background:#fff;border-radius:16px;
-  max-width:1100px;width:92vw;min-height:560px; max-height:90vh;overflow:auto; border-radius:20px;
+  max-width:1100px;width:92vw;min-height:560px; max-height:90vh;overflow:auto;overscroll-behavior:contain; border-radius:20px;
   display:grid;grid-template-columns:1fr}
 .news-modal__img{height:220px;background:linear-gradient(135deg,#d9b36c,#c99a45);
   background-size:cover;background-position:center}
@@ -549,13 +556,4 @@ iframe{max-width:100%;}
 @media(min-width:700px){
   .news-modal__box{grid-template-columns:260px 1fr}
   .news-modal__img{height:auto;min-height:100%}
-}
-/* ===== Bloquear el scroll de la página con una ventana abierta ===== */
-html:has(.modal-overlay.open),
-html:has(.news-modal.open),
-html:has(.modal-backdrop:not([hidden])){
-  overflow:hidden;
-}
-.modal-box, .news-modal__box{
-  overscroll-behavior:contain;
 }
